@@ -3,19 +3,43 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Pokedatnis {
+	
+	// Metode pokemona saraksta izprintēšanai
+	public static void pokemonuSaraksts(ArrayList<Pokemons> pokemoniArr) {
 
+		if(pokemoniArr.size()==0) {
+			System.out.println("Nav pokemonu\n++++++");
+		}else {
+		
+	    System.out.println("Pokemonu saraksts\n");
+
+	    for (int i = 0; i < pokemoniArr.size(); i++) {
+
+	        System.out.println(
+	            (i + 1) + ".\nVārds: " + pokemoniArr.get(i).getVards()
+	            + "\nDzīvības: " + pokemoniArr.get(i).getDzivibas()
+	            + "\nLīmenis: " + pokemoniArr.get(i).getLimenis()
+	            + "\n+++++++++++++++++++++"
+	            
+	        );
+	    }
+		}
+	}
+	
 	public static void main(String[] args) {
 		Scanner scan = new Scanner(System.in);
-		int izvele, tipaIzvele;
+		int izvele;
 		ArrayList<Pokemons> pokemoniArr = new ArrayList<>();
 		
 		do {
-			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus");
+			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus\n3-Cīnīties");
 		izvele = scan.nextInt();
 		switch(izvele) {
 		
 		// Izveidot pokemonu
 		case 1:
+			
+			int tipaIzvele;
 			
 			do {
 			System.out.println("Izvēlies pokemona tipu\n0-Atgriezties\n1-Elektriskais\n2-Ūdens");
@@ -39,19 +63,41 @@ public class Pokedatnis {
 		
 		// Apskatit pokemonu	
 		case 2:
-			if(pokemoniArr.size()==0) {
-				System.out.println("Nav pokemonu");
+			pokemonuSaraksts(pokemoniArr);
+			break;
+		
+		// Cīnīties
+		case 3:
+			
+			//Pokemona izvēle
+			if(pokemoniArr.size()<2) {
+				System.out.println("Izveido vismaz 2 pokemonus!\n++++++++++");
 				break;
 			}
-			System.out.println("Pokemonu saraksts\n");
-			for(int i=0; i<pokemoniArr.size(); i++) {
-				System.out.println("Vārds: "+pokemoniArr.get(i).getVards()+"\nDzīvības: "+pokemoniArr.get(i).getDzivibas()+"\nLīmenis: "+pokemoniArr.get(i).getLimenis()+"\n+++++++++++++++++++++");
+			
+			int speletajaPok;
+			int pretiniekaPok;
+			
+			pokemonuSaraksts(pokemoniArr);
+			
+			do {
+			System.out.println("Izvēlies savu pokemonu (skaitlis):");
+			speletajaPok = scan.nextInt();
+			}while(speletajaPok<1 || speletajaPok>pokemoniArr.size());
+			
+			
+			do {
+			System.out.println("Izvēlies pretinieka pokemonu (skaitlis):");
+			pretiniekaPok = scan.nextInt();
+			if(pretiniekaPok==speletajaPok) {
+				System.out.println("Pokemons jau izvēlēts!");
 			}
+			}while(pretiniekaPok==speletajaPok || pretiniekaPok<1 || pretiniekaPok>pokemoniArr.size());
 			
 			break;
 			
-		}
-		
+			}
+			
 		}while(izvele!=0);
 		
 	}
