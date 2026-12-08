@@ -1,15 +1,21 @@
 package freimanis;
 
+import java.util.Random;
+
 public abstract class Pokemons {
 	private String vards;
 	private int dzivibas;
 	private int limenis;
+	
+	Random rand = new Random();
 	
 	public Pokemons(String vards, int dzivibas, int limenis) {
 		this.vards = vards;
 		this.dzivibas = dzivibas;
 		this.limenis = limenis;
 	}
+	
+	//Getter metodes
 	
 	public String getVards() {
 		return vards;
@@ -22,6 +28,9 @@ public abstract class Pokemons {
 	public int getLimenis() {
 		return limenis;
 	}
+	
+	
+	//Setter metodes
 	
 	public void setVards(String vards) {
 		this.vards = vards;
@@ -36,7 +45,26 @@ public abstract class Pokemons {
 	public void setLimenis(int limenis) {
 		if(limenis>=1) {
 		this.limenis = limenis;
-		}
+		}	
 	}
+	
+	//Cīņas metodes
+	
+	public void uzbrukt(Pokemons pretinieks) {
+		int vecasDzivibas = pretinieks.getDzivibas();
+		
+		pretinieks.setDzivibas(pretinieks.getDzivibas()-this.limenis*rand.nextInt(16)+15);
+		
+		System.out.println(this.getVards()+" uzbruka "+pretinieks.getVards()+"\n"+pretinieks.getVards()+" Dzīvības: ♥"+vecasDzivibas+" -> ♥"+pretinieks.getDzivibas());
+	}
+	
+	public void dziedet() {
+		int vecasDzivibas = this.getDzivibas();
+		
+		this.setDzivibas(this.getDzivibas()+rand.nextInt(11)+15);
+		
+		System.out.println(this.getVards()+" dziedēja sevi!\nDzīvības: ♥"+vecasDzivibas+" -> ♥"+this.getDzivibas());
+	}
+	
 	
 }

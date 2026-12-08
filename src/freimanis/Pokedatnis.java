@@ -48,12 +48,12 @@ public class Pokedatnis {
 			switch(tipaIzvele) {
 			
 			case 1:
-				ElektriskaisP ePokemons = new ElektriskaisP("Pikachu",150,1);
+				Pokemons ePokemons = new ElektriskaisP("Pikachu",150,1);
 				pokemoniArr.add(ePokemons);
 				break;
 			
 			case 2:
-				UdensP uPokemons = new UdensP("Squirtle",200,2);
+				Pokemons uPokemons = new UdensP("Squirtle",200,2);
 				pokemoniArr.add(uPokemons);
 			}
 			
@@ -93,6 +93,10 @@ public class Pokedatnis {
 				System.out.println("Pokemons jau izvēlēts!");
 			}
 			}while(pretiniekaPok==speletajaPok || pretiniekaPok<1 || pretiniekaPok>pokemoniArr.size());
+			
+			
+			//Cīņas loģika
+			
 			
 			break;
 			
