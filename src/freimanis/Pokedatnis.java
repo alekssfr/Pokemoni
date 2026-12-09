@@ -1,5 +1,6 @@
 package freimanis;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Pokedatnis {
@@ -30,6 +31,7 @@ public class Pokedatnis {
 		Scanner scan = new Scanner(System.in);
 		int izvele;
 		ArrayList<Pokemons> pokemoniArr = new ArrayList<>();
+		Random rand = new Random();
 		
 		do {
 			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus\n3-Cīnīties");
@@ -96,7 +98,53 @@ public class Pokedatnis {
 			
 			
 			//Cīņas loģika
+			int cinasDarbiba;
+			int pretiniekaDarbiba;
 			
+			do {
+				
+				// Speletaja izvēle
+				System.out.println("\nCīņas darbības\n++++++++\n1-Uzbrukt "+pokemoniArr.get(pretiniekaPok-1).getVards()+"\n2-Dziedēt savu pokemonu");
+				
+				cinasDarbiba = scan.nextInt();
+				
+				switch(cinasDarbiba) {
+				
+				case 1:
+					pokemoniArr.get(speletajaPok-1).uzbrukt(pokemoniArr.get(pretiniekaPok-1));
+					break;
+					
+				case 2:
+					pokemoniArr.get(speletajaPok-1).dziedet();
+					break;
+					
+				}
+				
+				//Pretinieka izvēle (random)
+			
+			if(pokemoniArr.get(pretiniekaPok-1).getDzivibas()>0) {
+				
+			pretiniekaDarbiba = rand.nextInt(2)+1;
+			
+			if(pretiniekaDarbiba==1) {
+				pokemoniArr.get(pretiniekaPok-1).uzbrukt(pokemoniArr.get(speletajaPok-1));
+			}
+			else if(pretiniekaDarbiba==2) {
+				pokemoniArr.get(pretiniekaPok-1).dziedet();
+			}
+			
+			}
+			
+			}while(pokemoniArr.get(speletajaPok-1).getDzivibas()>0 && pokemoniArr.get(pretiniekaPok-1).getDzivibas()>0);
+			
+			//Nāves paziņojums un pokemona izdzēsāna no arraylist
+			if(pokemoniArr.get(speletajaPok-1).getDzivibas()<=0) {
+				System.out.println(pokemoniArr.get(speletajaPok-1).getVards()+" nomira!");
+				pokemoniArr.remove(speletajaPok-1);
+			}else {
+				System.out.println(pokemoniArr.get(pretiniekaPok-1).getVards()+" nomira!");
+				pokemoniArr.remove(pretiniekaPok-1);
+			}
 			
 			break;
 			

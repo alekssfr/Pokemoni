@@ -37,9 +37,8 @@ public abstract class Pokemons {
 	}
 	
 	public void setDzivibas(int dzivibas) {
-		if(dzivibas>=0) {
-		this.dzivibas = dzivibas;
-		}
+		//Ja dzīvības ir negatīvas, setto uz 0
+		this.dzivibas = Math.max(0, dzivibas);
 	}
 	
 	public void setLimenis(int limenis) {
@@ -53,7 +52,7 @@ public abstract class Pokemons {
 	public void uzbrukt(Pokemons pretinieks) {
 		int vecasDzivibas = pretinieks.getDzivibas();
 		
-		pretinieks.setDzivibas(pretinieks.getDzivibas()-this.limenis*rand.nextInt(16)+15);
+		pretinieks.setDzivibas(pretinieks.getDzivibas()-this.limenis*(rand.nextInt(16)+15));
 		
 		System.out.println(this.getVards()+" uzbruka "+pretinieks.getVards()+"\n"+pretinieks.getVards()+" Dzīvības: ♥"+vecasDzivibas+" -> ♥"+pretinieks.getDzivibas());
 	}
@@ -61,9 +60,9 @@ public abstract class Pokemons {
 	public void dziedet() {
 		int vecasDzivibas = this.getDzivibas();
 		
-		this.setDzivibas(this.getDzivibas()+rand.nextInt(11)+15);
+		this.setDzivibas(this.getDzivibas()+(rand.nextInt(11)+15));
 		
-		System.out.println(this.getVards()+" dziedēja sevi!\nDzīvības: ♥"+vecasDzivibas+" -> ♥"+this.getDzivibas());
+		System.out.println(this.getVards()+" dziedēja sevi!\n"+this.getVards()+" Dzīvības: ♥"+vecasDzivibas+" -> ♥"+this.getDzivibas());
 	}
 	
 	
