@@ -71,7 +71,7 @@ public class Pokedatnis {
 		Random rand = new Random();
 		
 		do {
-			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus\n3-Cīnīties");
+			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus\n3-Cīnīties\n4-Dzēst pokemonu");
 		izvele = scan.nextInt();
 		switch(izvele) {
 		
@@ -208,6 +208,28 @@ public class Pokedatnis {
 			saglabat(pokemoniArr);
 			break;
 			
+			//Dzēst pokemonu
+		case 4:
+			
+			if(pokemoniArr.isEmpty()) {
+				System.out.println("Nav pokemonu");
+				break;
+			}
+			
+			int dzestPok;
+			
+			do {
+				pokemonuSaraksts(pokemoniArr);
+				System.out.println("0-Iziet\nIzvēlies pokemonu kuru dzēst (skaitlis):");
+				dzestPok = scan.nextInt();
+				
+				if(dzestPok!=0) {
+				pokemoniArr.remove(dzestPok-1);
+				}
+				
+			}while(dzestPok!=0);
+			break;
+
 			}
 			
 		}while(izvele!=0);
