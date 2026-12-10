@@ -20,6 +20,7 @@ public class Pokedatnis {
 	            (i + 1) + ".\nVārds: " + pokemoniArr.get(i).getVards()
 	            + "\nDzīvības: " + pokemoniArr.get(i).getDzivibas()
 	            + "\nLīmenis: " + pokemoniArr.get(i).getLimenis()
+	            + "\nTips: " + pokemoniArr.get(i).getTips()
 	            + "\n+++++++++++++++++++++"
 	            
 	        );
@@ -41,7 +42,6 @@ public class Pokedatnis {
 		izvele = scan.nextInt();
 		switch(izvele) {
 		
-		// Izveidot pokemonu
 		// Izveidot pokemonu
 		case 1:
 			

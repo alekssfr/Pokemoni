@@ -6,13 +6,15 @@ public abstract class Pokemons {
 	private String vards;
 	private int dzivibas;
 	private int limenis;
+	private String tips;
 	
 	Random rand = new Random();
 	
-	public Pokemons(String vards, int dzivibas, int limenis) {
+	public Pokemons(String vards, int dzivibas, int limenis, String tips) {
 		this.vards = vards;
 		this.dzivibas = dzivibas;
 		this.limenis = limenis;
+		this.tips = tips;
 	}
 	
 	//Getter metodes
@@ -27,6 +29,10 @@ public abstract class Pokemons {
 	
 	public int getLimenis() {
 		return limenis;
+	}
+	
+	public String getTips() {
+		return tips;
 	}
 	
 	
