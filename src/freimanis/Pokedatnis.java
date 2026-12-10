@@ -31,6 +31,9 @@ public class Pokedatnis {
 		Scanner scan = new Scanner(System.in);
 		int izvele;
 		ArrayList<Pokemons> pokemoniArr = new ArrayList<>();
+		String visiPokemoni[][] = {
+				{"Pikachu", "Elektrisks"}, {"Raichu", "Elektrisks"}, {"Squirtle", "Ūdens"}, {"Vaporeon", "Ūdens"}
+				};
 		Random rand = new Random();
 		
 		do {
@@ -39,27 +42,41 @@ public class Pokedatnis {
 		switch(izvele) {
 		
 		// Izveidot pokemonu
+		// Izveidot pokemonu
 		case 1:
 			
-			int tipaIzvele;
+			int pokemonaIzvele;
 			
 			do {
-			System.out.println("Izvēlies pokemona tipu\n0-Atgriezties\n1-Elektriskais\n2-Ūdens");
-			tipaIzvele = scan.nextInt();
-			
-			switch(tipaIzvele) {
-			
-			case 1:
-				Pokemons ePokemons = new ElektriskaisP("Pikachu",150,1);
-				pokemoniArr.add(ePokemons);
-				break;
-			
-			case 2:
-				Pokemons uPokemons = new UdensP("Squirtle",200,2);
-				pokemoniArr.add(uPokemons);
-			}
-			
-			}while(tipaIzvele!=0);
+				System.out.println("\nIzvēlies pokemonu\n0 - Atgriezties");
+				
+				for(int i = 0; i < visiPokemoni.length; i++) {
+					System.out.println((i+1) + " - Vārds: " + visiPokemoni[i][0]
+						+ " | Tips: " + visiPokemoni[i][1]);
+				}
+				
+				pokemonaIzvele = scan.nextInt();
+				
+				if(pokemonaIzvele >= 1 && pokemonaIzvele <= visiPokemoni.length) {
+					
+					String vards = visiPokemoni[pokemonaIzvele-1][0];
+					String tips = visiPokemoni[pokemonaIzvele-1][1];
+					
+					switch(tips) {
+					
+					case "Elektrisks":
+						pokemoniArr.add(new ElektriskaisP(vards, 150, 1));
+						break;
+						
+					case "Ūdens":
+						pokemoniArr.add(new UdensP(vards, 200, 1));
+						break;
+					}
+					
+					System.out.println(vards + " izveidots!");
+				}
+				
+			}while(pokemonaIzvele != 0);
 				
 			break;
 		
@@ -106,7 +123,7 @@ public class Pokedatnis {
 				// Speletaja izvēle
 				System.out.println("\nCīņas darbības\n++++++++\n1-Uzbrukt "
 				+pokemoniArr.get(pretiniekaPok-1).getVards()+
-				"\n2-Dziedēt savu pokemonu\n3-Uzbrukt"
+				"\n2-Dziedēt savu pokemonu\n3-Uzbrukt "
 				+pokemoniArr.get(pretiniekaPok-1).getVards()+" ar īpašo uzbrukumu");
 				
 				cinasDarbiba = scan.nextInt();
