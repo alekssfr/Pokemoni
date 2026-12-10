@@ -1,9 +1,42 @@
 package freimanis;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
 public class Pokedatnis {
+	
+	static final String FAILS = "pokemoni.dat";
+	
+	// Metode pokemoniArr saglabāšanai
+	public static void saglabat(ArrayList<Pokemons> pokemoniArr) {
+		try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(FAILS))) {
+			out.writeObject(pokemoniArr);
+			System.out.println("Saglabāts!");
+		} catch (IOException e) {
+			System.out.println("Neizdevās saglabāt: " + e.getMessage());
+		}
+	}
+	
+	//Metode pokemoniArr nolasīšanai
+	@SuppressWarnings("unchecked")
+	public static ArrayList<Pokemons> nolasit() {
+		File fails = new File(FAILS);
+		if (!fails.exists()) {
+			return new ArrayList<>();   // first run, nothing saved yet
+		}
+		try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fails))) {
+			return (ArrayList<Pokemons>) in.readObject();
+		} catch (IOException | ClassNotFoundException e) {
+			System.out.println("Neizdevās nolasīt: " + e.getMessage());
+			return new ArrayList<>();
+		}
+	}
 	
 	// Metode pokemona saraksta izprintēšanai
 	public static void pokemonuSaraksts(ArrayList<Pokemons> pokemoniArr) {
@@ -31,7 +64,7 @@ public class Pokedatnis {
 	public static void main(String[] args) {
 		Scanner scan = new Scanner(System.in);
 		int izvele;
-		ArrayList<Pokemons> pokemoniArr = new ArrayList<>();
+		ArrayList<Pokemons> pokemoniArr = nolasit();
 		String visiPokemoni[][] = {
 				{"Pikachu", "Elektrisks"}, {"Raichu", "Elektrisks"}, {"Squirtle", "Ūdens"}, {"Vaporeon", "Ūdens"}
 				};
@@ -72,7 +105,7 @@ public class Pokedatnis {
 						pokemoniArr.add(new UdensP(vards, 200, 1));
 						break;
 					}
-					
+					saglabat(pokemoniArr);
 					System.out.println(vards + " izveidots!");
 				}
 				
@@ -172,12 +205,13 @@ public class Pokedatnis {
 				System.out.println(pokemoniArr.get(pretiniekaPok-1).getVards()+" nomira!");
 				pokemoniArr.remove(pretiniekaPok-1);
 			}
-			
+			saglabat(pokemoniArr);
 			break;
 			
 			}
 			
 		}while(izvele!=0);
+		saglabat(pokemoniArr);
 		
 	}
 

@@ -1,8 +1,11 @@
 package freimanis;
 
+import java.io.Serializable;
 import java.util.Random;
 
-public abstract class Pokemons {
+public abstract class Pokemons implements Serializable {
+	private static final long serialVersionUID = 1L;
+	
 	private String vards;
 	private int dzivibas;
 	private int limenis;
