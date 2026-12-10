@@ -6,4 +6,13 @@ public class ElektriskaisP extends Pokemons{
 		super(vards, dzivibas, limenis);
 	}
 
+	@Override
+	public void uzbruktIpass(Pokemons pretinieks) {
+		int vecasDzivibas = pretinieks.getDzivibas();
+		
+		pretinieks.setDzivibas(pretinieks.getDzivibas()/2);
+		
+		System.out.println(this.getVards()+" uzbruka "+pretinieks.getVards()+" ar īpašo uzbrukumu ⚡"+"\n"+pretinieks.getVards()+" Dzīvības: ♥"+vecasDzivibas+" -> ♥"+pretinieks.getDzivibas());
+	}
+
 }

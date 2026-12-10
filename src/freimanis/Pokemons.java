@@ -37,7 +37,6 @@ public abstract class Pokemons {
 	}
 	
 	public void setDzivibas(int dzivibas) {
-		//Ja dzīvības ir negatīvas, setto uz 0
 		this.dzivibas = Math.max(0, dzivibas);
 	}
 	
@@ -64,6 +63,7 @@ public abstract class Pokemons {
 		
 		System.out.println(this.getVards()+" dziedēja sevi!\n"+this.getVards()+" Dzīvības: ♥"+vecasDzivibas+" -> ♥"+this.getDzivibas());
 	}
-	
+
+	public abstract void uzbruktIpass(Pokemons pretinieks);
 	
 }

@@ -104,7 +104,10 @@ public class Pokedatnis {
 			do {
 				
 				// Speletaja izvēle
-				System.out.println("\nCīņas darbības\n++++++++\n1-Uzbrukt "+pokemoniArr.get(pretiniekaPok-1).getVards()+"\n2-Dziedēt savu pokemonu");
+				System.out.println("\nCīņas darbības\n++++++++\n1-Uzbrukt "
+				+pokemoniArr.get(pretiniekaPok-1).getVards()+
+				"\n2-Dziedēt savu pokemonu\n3-Uzbrukt"
+				+pokemoniArr.get(pretiniekaPok-1).getVards()+" ar īpašo uzbrukumu");
 				
 				cinasDarbiba = scan.nextInt();
 				
@@ -118,13 +121,17 @@ public class Pokedatnis {
 					pokemoniArr.get(speletajaPok-1).dziedet();
 					break;
 					
+				case 3:
+					pokemoniArr.get(speletajaPok-1).uzbruktIpass(pokemoniArr.get(pretiniekaPok-1));
+					break;
+					
 				}
 				
 				//Pretinieka izvēle (random)
 			
 			if(pokemoniArr.get(pretiniekaPok-1).getDzivibas()>0) {
 				
-			pretiniekaDarbiba = rand.nextInt(2)+1;
+			pretiniekaDarbiba = rand.nextInt(3)+1;
 			
 			if(pretiniekaDarbiba==1) {
 				pokemoniArr.get(pretiniekaPok-1).uzbrukt(pokemoniArr.get(speletajaPok-1));
@@ -132,9 +139,12 @@ public class Pokedatnis {
 			else if(pretiniekaDarbiba==2) {
 				pokemoniArr.get(pretiniekaPok-1).dziedet();
 			}
-			
+			else if(pretiniekaDarbiba==3) {
+				pokemoniArr.get(pretiniekaPok-1).uzbruktIpass(pokemoniArr.get(speletajaPok-1));
 			}
 			
+			}
+				
 			}while(pokemoniArr.get(speletajaPok-1).getDzivibas()>0 && pokemoniArr.get(pretiniekaPok-1).getDzivibas()>0);
 			
 			//Nāves paziņojums un pokemona izdzēsāna no arraylist
