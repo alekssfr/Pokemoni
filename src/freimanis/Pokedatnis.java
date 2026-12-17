@@ -93,41 +93,47 @@ public class Pokedatnis {
 		
 		// Izveidot pokemonu
 		case "Izveidot pokemonu":
-			
-			int pokemonaIzvele;
-			
-			do {
-				System.out.println("\nIzvēlies pokemonu\n0 - Atgriezties");
-				
-				for(int i = 0; i < visiPokemoni.length; i++) {
-					System.out.println((i+1) + " - Vārds: " + visiPokemoni[i][0]
-						+ " | Tips: " + visiPokemoni[i][1]);
-				}
-				
-				pokemonaIzvele = scan.nextInt();
-				
-				if(pokemonaIzvele >= 1 && pokemonaIzvele <= visiPokemoni.length) {
-					
-					String vards = visiPokemoni[pokemonaIzvele-1][0];
-					String tips = visiPokemoni[pokemonaIzvele-1][1];
-					
-					switch(tips) {
-					
-					case "Elektrisks":
-						pokemoniArr.add(new ElektriskaisP(vards, 150, 1));
-						break;
-						
-					case "Ūdens":
-						pokemoniArr.add(new UdensP(vards, 200, 1));
-						break;
-					}
-					saglabat(pokemoniArr);
-					System.out.println(vards + " izveidots!");
-				}
-				
-			}while(pokemonaIzvele != 0);
-				
-			break;
+
+		    String[] pokemonuIzveles = new String[visiPokemoni.length];
+		    for (int i = 0; i < visiPokemoni.length; i++) {
+		        pokemonuIzveles[i] = visiPokemoni[i][0] + " (" + visiPokemoni[i][1] + ")";
+		    }
+
+		    while (true) {
+		        String izvelets = (String) JOptionPane.showInputDialog(
+		            null, "Izvēlies pokemonu", "Izveidot pokemonu",
+		            JOptionPane.QUESTION_MESSAGE, logo,
+		            pokemonuIzveles, pokemonuIzveles[0]);
+
+		        if (izvelets == null) {
+		            break;
+		        }
+
+		        int indekss = -1;
+		        for (int i = 0; i < pokemonuIzveles.length; i++) {
+		            if (pokemonuIzveles[i].equals(izvelets)) {
+		                indekss = i;
+		                break;
+		            }
+		        }
+
+		        String vards = visiPokemoni[indekss][0];
+		        String tips = visiPokemoni[indekss][1];
+
+		        switch (tips) {
+		            case "Elektrisks":
+		                pokemoniArr.add(new ElektriskaisP(vards, 150, 1));
+		                break;
+		            case "Ūdens":
+		                pokemoniArr.add(new UdensP(vards, 200, 1));
+		                break;
+		        }
+
+		        saglabat(pokemoniArr);
+		        JOptionPane.showMessageDialog(null, vards + " izveidots!",
+		            "Izveidots", JOptionPane.INFORMATION_MESSAGE, logo);
+		    }
+		    break;
 		
 		// Apskatit pokemonu	
 		case "Apskatīt atribūtus":
