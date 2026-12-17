@@ -79,7 +79,6 @@ public class Pokedatnis {
 		
 		
 		do {
-			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus\n3-Cīnīties\n4-Dzēst pokemonu");
 			
 		String[] izveles = {"Iziet", "Izveidot pokemonu", "Apskatīt atribūtus", "Cīnīties", "Dzēst pokemonu"};
 		
