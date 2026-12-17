@@ -8,6 +8,9 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
+import javax.swing.JOptionPane;
+import javax.swing.ImageIcon;
+import java.awt.Image;
 
 public class Pokedatnis {
 	
@@ -28,7 +31,7 @@ public class Pokedatnis {
 	public static ArrayList<Pokemons> nolasit() {
 		File fails = new File(FAILS);
 		if (!fails.exists()) {
-			return new ArrayList<>();   // first run, nothing saved yet
+			return new ArrayList<>();
 		}
 		try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fails))) {
 			return (ArrayList<Pokemons>) in.readObject();
@@ -63,20 +66,33 @@ public class Pokedatnis {
 	
 	public static void main(String[] args) {
 		Scanner scan = new Scanner(System.in);
-		int izvele;
+		String izvele;
 		ArrayList<Pokemons> pokemoniArr = nolasit();
 		String visiPokemoni[][] = {
 				{"Pikachu", "Elektrisks"}, {"Raichu", "Elektrisks"}, {"Squirtle", "Ūdens"}, {"Vaporeon", "Ūdens"}
 				};
 		Random rand = new Random();
 		
+		ImageIcon logoOrig = new ImageIcon(Pokedatnis.class.getResource("/Bildes/logo.png"));
+		Image logoIzmers = logoOrig.getImage().getScaledInstance(200, 100, Image.SCALE_SMOOTH);
+		ImageIcon logo = new ImageIcon(logoIzmers);
+		
+		
 		do {
 			System.out.println("Izvēles\n0-Iziet\n1-Izveidot pokemonu\n2-Apskatīt atribūtus\n3-Cīnīties\n4-Dzēst pokemonu");
-		izvele = scan.nextInt();
+			
+		String[] izveles = {"Iziet", "Izveidot pokemonu", "Apskatīt atribūtus", "Cīnīties", "Dzēst pokemonu"};
+		
+		izvele =  (String) JOptionPane.showInputDialog(null, "Izvēlies darbību", "Darbības",  JOptionPane.QUESTION_MESSAGE, logo, izveles, izveles[0]);
+		
+		if(izvele==null) {
+			break;
+		}
+		
 		switch(izvele) {
 		
 		// Izveidot pokemonu
-		case 1:
+		case "Izveidot pokemonu":
 			
 			int pokemonaIzvele;
 			
@@ -114,12 +130,12 @@ public class Pokedatnis {
 			break;
 		
 		// Apskatit pokemonu	
-		case 2:
+		case "Apskatīt atribūtus":
 			pokemonuSaraksts(pokemoniArr);
 			break;
 		
 		// Cīnīties
-		case 3:
+		case "Cīnīties":
 			
 			//Pokemona izvēle
 			if(pokemoniArr.size()<2) {
@@ -209,7 +225,7 @@ public class Pokedatnis {
 			break;
 			
 			//Dzēst pokemonu
-		case 4:
+		case "Dzēst pokemonu":
 			
 			if(pokemoniArr.isEmpty()) {
 				System.out.println("Nav pokemonu");
@@ -231,8 +247,9 @@ public class Pokedatnis {
 			break;
 
 			}
+		
 			
-		}while(izvele!=0);
+		}while(izvele!="Iziet");
 		saglabat(pokemoniArr);
 		
 	}
